@@ -392,6 +392,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
   .tab-btn .tab-icon{margin-right:2px;}
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <noscript>This application needs JavaScript.</noscript>
@@ -507,7 +508,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         <h2 class="phase-heading">Identity &amp; Biometrics</h2>
         <p class="phase-sub">Core parameters for Bio-OS initialisation and dose tiering.</p>
         <div class="field-row two-col">
-          <div><label class="field-label" for="a_age">Age</label><input type="number" id="a_age" placeholder="35" value="35" min="18" max="100" inputmode="numeric"></div>
+          <div><label class="field-label" for="a_age">Age</label><input type="number" id="a_age" placeholder="Your age" min="18" max="100" inputmode="numeric"></div>
           <div><label class="field-label">Biological sex</label>
             <div class="radio-group" id="sex_group" style="margin-bottom:0;">
               <label class="radio-opt" onclick="markSelected(this,'sex_group')"><input type="radio" name="sex" value="Female"><span class="radio-icon">♀</span><span class="radio-text">Female</span></label>
@@ -517,17 +518,18 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         </div>
         <div class="field-error" id="err_sex">Please choose your biological sex.</div>
         <div class="field-row two-col">
-          <div><label class="field-label" for="a_weight">Weight (kg)</label><input type="number" id="a_weight" placeholder="75" min="30" max="250" inputmode="decimal"><span class="field-hint">Dose tier calculation</span></div>
-          <div><label class="field-label" for="a_height">Height (cm)</label><input type="number" id="a_height" placeholder="170" min="100" max="250" inputmode="decimal"><span class="field-hint">BMI calculation</span></div>
+          <div><label class="field-label" for="a_weight">Weight (kg)</label><input type="number" id="a_weight" placeholder="Optional" min="30" max="250" inputmode="decimal"><span class="field-hint">Dose tier calculation</span></div>
+          <div><label class="field-label" for="a_height">Height (cm)</label><input type="number" id="a_height" placeholder="Optional" min="100" max="250" inputmode="decimal"><span class="field-hint">BMI calculation</span></div>
         </div>
         <div class="field-row" style="margin-bottom:22px;">
           <label class="field-label">Smoking status</label>
           <div class="radio-group" id="smoking_group">
-            <label class="radio-opt selected" onclick="markSelected(this,'smoking_group')"><input type="radio" name="smoking" value="Never" checked><span class="radio-icon">🚭</span><span class="radio-text">Never</span></label>
+            <label class="radio-opt" onclick="markSelected(this,'smoking_group')"><input type="radio" name="smoking" value="Never"><span class="radio-icon">🚭</span><span class="radio-text">Never</span></label>
             <label class="radio-opt" onclick="markSelected(this,'smoking_group')"><input type="radio" name="smoking" value="Former"><span class="radio-icon">🕐</span><span class="radio-text">Former</span></label>
             <label class="radio-opt" onclick="markSelected(this,'smoking_group')"><input type="radio" name="smoking" value="Current"><span class="radio-icon">⚠️</span><span class="radio-text">Current</span></label>
           </div>
         </div>
+        <div class="field-error" id="err_smoking">Please choose your smoking status.</div>
         <div class="phase-nav"><span class="phase-counter">Step 1 of 6</span><button class="btn-next" onclick="goPhase(2)">Continue → Conditions</button></div>
       </div>
 
@@ -560,6 +562,21 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
           <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="sym_copd" value="COPD / Asthma"><span class="dot"></span><span class="sig-icon">🫁</span><span>COPD / Asthma</span></label>
         </div>
 
+        <span class="signals-label">Conditions a clinician must check first</span>
+        <div class="signal-grid">
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_kidney"><span class="dot"></span><span>Kidney disease or reduced kidney function</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_liver"><span class="dot"></span><span>Liver disease (for example hepatitis, cirrhosis or fatty liver)</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_heart"><span class="dot"></span><span>Heart disease (for example heart attack, heart failure or irregular heartbeat)</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_cancer"><span class="dot"></span><span>Cancer now, or cancer treatment</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_epilepsy"><span class="dot"></span><span>Epilepsy</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_bleeding"><span class="dot"></span><span>A bleeding disorder, or blood thinners</span></label>
+          <label class="signal-label conditional-field" id="field_breastfeeding" onclick="toggleSignal(this)"><input type="checkbox" id="rc_breastfeeding"><span class="dot"></span><span>Breastfeeding</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_conceive"><span class="dot"></span><span>Trying to conceive</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_transplant"><span class="dot"></span><span>An organ transplant, or medicine that lowers immunity</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_psych"><span class="dot"></span><span>Medicine for depression, anxiety, bipolar disorder or another mental health condition</span></label>
+          <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" id="rc_surgery"><span class="dot"></span><span>Surgery in the last 2 weeks</span></label>
+        </div>
+
         <div id="pregnancy_block" style="display:none;margin-bottom:18px;">
           <label class="field-label" style="margin-bottom:10px;">Are you pregnant or could you be pregnant?</label>
           <div class="radio-group" id="preg_group" style="margin-bottom:6px;">
@@ -571,7 +588,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
           <div class="field-error" id="err_preg" style="margin-top:8px;">Please answer this question.</div>
         </div>
 
-        <div class="notice">💡 <strong>Clinical review:</strong> if you take prescription medication, are pregnant, or report some conditions (such as diabetes, high blood pressure, thyroid disease, COPD or asthma), a clinical reviewer checks your profile before any protocol is released.</div>
+        <div class="notice">💡 <strong>Clinical review:</strong> if you take prescription medication, are pregnant, or tick diabetes, high blood pressure, thyroid, COPD or asthma, or any condition in the "clinician must check first" list, a clinical reviewer checks your profile before any protocol is released.</div>
         <div class="phase-nav"><button class="btn-back" onclick="goPhase(1)">← Back</button><span class="phase-counter">Step 2 of 6</span><button class="btn-next" onclick="goPhase(3)">Continue → Lifestyle</button></div>
       </div>
 
@@ -581,7 +598,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         <p class="phase-sub">Environmental inputs that modulate your domain load calculations.</p>
         <label class="field-label" style="margin-bottom:10px;">Diet pattern</label>
         <div class="tile-select" id="diet_group" style="margin-bottom:20px;">
-          <label class="tile-opt selected" onclick="markSelected(this,'diet_group')"><input type="radio" name="diet" value="Balanced" checked><span class="tile-icon">🥗</span><span class="tile-text">Balanced</span></label>
+          <label class="tile-opt" onclick="markSelected(this,'diet_group')"><input type="radio" name="diet" value="Balanced"><span class="tile-icon">🥗</span><span class="tile-text">Balanced</span></label>
           <label class="tile-opt" onclick="markSelected(this,'diet_group')"><input type="radio" name="diet" value="High carb"><span class="tile-icon">🍞</span><span class="tile-text">High Carb</span></label>
           <label class="tile-opt" onclick="markSelected(this,'diet_group')"><input type="radio" name="diet" value="High fat / Keto"><span class="tile-icon">🥑</span><span class="tile-text">High Fat</span></label>
           <label class="tile-opt" onclick="markSelected(this,'diet_group')"><input type="radio" name="diet" value="Low calorie / Restricted"><span class="tile-icon">📉</span><span class="tile-text">Low Cal</span></label>
@@ -589,7 +606,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         <label class="field-label" style="margin-bottom:10px;">Exercise frequency</label>
         <div class="tile-select" id="exercise_group" style="margin-bottom:20px;">
           <label class="tile-opt" onclick="markSelected(this,'exercise_group')"><input type="radio" name="exercise" value="None"><span class="tile-icon">🛋️</span><span class="tile-text">None</span></label>
-          <label class="tile-opt selected" onclick="markSelected(this,'exercise_group')"><input type="radio" name="exercise" value="1–2x / week" checked><span class="tile-icon">🚶</span><span class="tile-text">1–2x / wk</span></label>
+          <label class="tile-opt" onclick="markSelected(this,'exercise_group')"><input type="radio" name="exercise" value="1–2x / week"><span class="tile-icon">🚶</span><span class="tile-text">1–2x / wk</span></label>
           <label class="tile-opt" onclick="markSelected(this,'exercise_group')"><input type="radio" name="exercise" value="3–5x / week"><span class="tile-icon">🏃</span><span class="tile-text">3–5x / wk</span></label>
           <label class="tile-opt" onclick="markSelected(this,'exercise_group')"><input type="radio" name="exercise" value="Daily / Athletic"><span class="tile-icon">🏋️</span><span class="tile-text">Daily</span></label>
         </div>
@@ -598,13 +615,13 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
             <div class="tile-select two-col" id="sleep_group" style="margin-bottom:0;">
               <label class="tile-opt" onclick="markSelected(this,'sleep_group')"><input type="radio" name="sleep_hrs" value="Under 5h"><span class="tile-icon">😴</span><span class="tile-text">&lt;5h</span></label>
               <label class="tile-opt" onclick="markSelected(this,'sleep_group')"><input type="radio" name="sleep_hrs" value="5–6h"><span class="tile-icon">😑</span><span class="tile-text">5–6h</span></label>
-              <label class="tile-opt selected" onclick="markSelected(this,'sleep_group')"><input type="radio" name="sleep_hrs" value="7–8h" checked><span class="tile-icon">😌</span><span class="tile-text">7–8h</span></label>
+              <label class="tile-opt" onclick="markSelected(this,'sleep_group')"><input type="radio" name="sleep_hrs" value="7–8h"><span class="tile-icon">😌</span><span class="tile-text">7–8h</span></label>
               <label class="tile-opt" onclick="markSelected(this,'sleep_group')"><input type="radio" name="sleep_hrs" value="8h+"><span class="tile-icon">😴</span><span class="tile-text">8h+</span></label>
             </div>
           </div>
           <div><label class="field-label" style="margin-bottom:10px;">Alcohol consumption</label>
             <div class="tile-select two-col" id="alcohol_group" style="margin-bottom:0;">
-              <label class="tile-opt selected" onclick="markSelected(this,'alcohol_group')"><input type="radio" name="alcohol" value="None" checked><span class="tile-icon">🚱</span><span class="tile-text">None</span></label>
+              <label class="tile-opt" onclick="markSelected(this,'alcohol_group')"><input type="radio" name="alcohol" value="None"><span class="tile-icon">🚱</span><span class="tile-text">None</span></label>
               <label class="tile-opt" onclick="markSelected(this,'alcohol_group')"><input type="radio" name="alcohol" value="Occasional (1–2 / wk)"><span class="tile-icon">🍷</span><span class="tile-text">Occasional</span></label>
               <label class="tile-opt" onclick="markSelected(this,'alcohol_group')"><input type="radio" name="alcohol" value="Regular (3–5 / wk)"><span class="tile-icon">🍺</span><span class="tile-text">Regular</span></label>
               <label class="tile-opt" onclick="markSelected(this,'alcohol_group')"><input type="radio" name="alcohol" value="Daily"><span class="tile-icon">⚠️</span><span class="tile-text">Daily</span></label>
@@ -621,6 +638,7 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
             <label class="signal-label" onclick="toggleSignal(this)"><input type="checkbox" name="family_history" value="hypertension"><span class="dot"></span><span>High blood pressure</span></label>
           </div>
         </div>
+        <div class="field-error" id="err_lifestyle" style="margin-top:12px;">Please answer each question on this page (diet, exercise, sleep and alcohol).</div>
         <div class="phase-nav" style="margin-top:20px;"><button class="btn-back" onclick="goPhase(2)">← Back</button><span class="phase-counter">Step 3 of 6</span><button class="btn-next" onclick="goPhase(4)">Continue → Environment</button></div>
       </div>
 
@@ -649,10 +667,11 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         <div class="field-error" id="err_sun">Please choose your sun exposure.</div>
         <label class="field-label" style="margin:14px 0 10px;">Work environment</label>
         <div class="tile-select three-col" id="work_group" style="margin-bottom:20px;">
-          <label class="tile-opt selected" onclick="markSelected(this,'work_group')"><input type="radio" name="work_env" value="Office" checked><span class="tile-icon">💻</span><span class="tile-text">Office / Desk</span></label>
+          <label class="tile-opt" onclick="markSelected(this,'work_group')"><input type="radio" name="work_env" value="Office"><span class="tile-icon">💻</span><span class="tile-text">Office / Desk</span></label>
           <label class="tile-opt" onclick="markSelected(this,'work_group')"><input type="radio" name="work_env" value="Outdoor"><span class="tile-icon">🏗️</span><span class="tile-text">Outdoor / Physical</span></label>
           <label class="tile-opt" onclick="markSelected(this,'work_group')"><input type="radio" name="work_env" value="Mixed"><span class="tile-icon">🔄</span><span class="tile-text">Mixed</span></label>
         </div>
+        <div class="field-error" id="err_work">Please choose your work environment.</div>
         <div class="phase-nav"><button class="btn-back" onclick="goPhase(3)">← Back</button><span class="phase-counter">Step 4 of 6</span><button class="btn-next" onclick="goPhase(5)">Continue → Medications</button></div>
       </div>
 
@@ -682,20 +701,21 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
         <h2 class="phase-heading">Subjective Signals</h2>
         <p class="phase-sub">How have you felt over the past 2 weeks? These calibrate your cognitive, hormonal and pattern scoring.</p>
         <div class="subjective-slider">
-          <div class="slider-header"><span class="slider-label">⚡ Daily Energy</span><span class="slider-value" id="lbl_energy_a">6 / 10</span></div>
-          <input type="range" id="a_energy" min="1" max="10" value="6" oninput="updateSliderLabels()">
+          <div class="slider-header"><span class="slider-label">⚡ Daily Energy</span><span class="slider-value" id="lbl_energy_a">Not set</span></div>
+          <input type="range" id="a_energy" min="1" max="10" value="5" data-set="0" oninput="this.dataset.set='1'; updateSliderLabels()" onchange="this.dataset.set='1'; updateSliderLabels()">
           <div class="slider-ticks"><span>1 Very Low</span><span>5 Average</span><span>10 Excellent</span></div>
         </div>
         <div class="subjective-slider">
-          <div class="slider-header"><span class="slider-label">🌙 Sleep Quality</span><span class="slider-value" id="lbl_sleep_a">6 / 10</span></div>
-          <input type="range" id="a_sleep_q" min="1" max="10" value="6" oninput="updateSliderLabels()">
+          <div class="slider-header"><span class="slider-label">🌙 Sleep Quality</span><span class="slider-value" id="lbl_sleep_a">Not set</span></div>
+          <input type="range" id="a_sleep_q" min="1" max="10" value="5" data-set="0" oninput="this.dataset.set='1'; updateSliderLabels()" onchange="this.dataset.set='1'; updateSliderLabels()">
           <div class="slider-ticks"><span>1 Very Poor</span><span>5 Average</span><span>10 Excellent</span></div>
         </div>
         <div class="subjective-slider">
-          <div class="slider-header"><span class="slider-label">😮‍💨 Stress Level</span><span class="slider-value" id="lbl_stress_a">5 / 10</span></div>
-          <input type="range" id="a_stress" min="1" max="10" value="5" oninput="updateSliderLabels()">
+          <div class="slider-header"><span class="slider-label">😮‍💨 Stress Level</span><span class="slider-value" id="lbl_stress_a">Not set</span></div>
+          <input type="range" id="a_stress" min="1" max="10" value="5" data-set="0" oninput="this.dataset.set='1'; updateSliderLabels()" onchange="this.dataset.set='1'; updateSliderLabels()">
           <div class="slider-ticks"><span>1 Very Calm</span><span>5 Moderate</span><span>10 Overwhelming</span></div>
         </div>
+        <div class="field-error" id="err_sliders" style="margin-bottom:14px;">Please move each slider (energy, sleep quality and stress) to your answer.</div>
         <div style="margin-bottom:18px;" id="redflag_block">
           <label class="field-label" style="margin-bottom:4px;" id="redflag_question">Do you have any of these now, or have you had them in the last 7 days?</label>
           <span class="field-hint" style="display:block;margin-bottom:10px;">Tick every one that applies. If none apply, tick "None of these".</span>
@@ -900,7 +920,10 @@ table.data-table td{padding:6px 8px;border-top:1px solid var(--border);font-fami
 // CONFIG — GAS_URL must be the /exec URL of the v32.5 web app deployment (your copy).
 // v32.5: the page refuses to call the frozen v32.4 deployment.
 // ════════════════════════════════════════════════════════════
-var GAS_URL = "https://script.google.com/macros/s/AKfycbxgF2bLqPLqV3V79jXcIz0BZD-ndolQnPtDzzSnrKBARBDP4HgKjpZsjRDnS6xI7g0YWw/exec";
+var GAS_URL = "https://script.google.com/macros/s/AKfycbz9aURtHX9Fy2mh5ayvIg-SZNytxI6mTzGRo_DbjQedv6Fg5yG3QPHdR0NyHyLyFtwRIQ/exec";
+// v32.5: the address can also come from config.js (one line, kept next to index.html), so a new index.html
+// can be uploaded without editing it. config.js: window.BOTNIKA_CONFIG = { GAS_URL: "https://script.google.com/macros/s/.../exec" };
+if (window.BOTNIKA_CONFIG && typeof window.BOTNIKA_CONFIG.GAS_URL === "string") GAS_URL = window.BOTNIKA_CONFIG.GAS_URL;
 var V32_4_DEPLOYMENT_REFUSED = "AKfycbwuOzdRb2U"; // start of the frozen v32.4 deployment ID (kept short so the public page does not publish it)
 var QUESTIONNAIRE_VERSION = "q-v32.5";
 var DEBUG = /[?&]debug=1/.test(location.search);
@@ -1128,6 +1151,7 @@ function toggleMedEntry(showMeds) {
 function syncSexDependentFields() {
   var female = checkedVal('sex') === 'Female';
   var mf = $('field_menopause'); if (mf) mf.style.display = female ? 'flex' : 'none';
+  var bf = $('field_breastfeeding'); if (bf) bf.style.display = female ? 'flex' : 'none';
   show('pregnancy_block', female);
   show('err_sex', false);
 }
@@ -1156,11 +1180,18 @@ function validatePhase(n) {
   if (n === 6) {   // v32.5: the red-flag checklist must be answered (ticks, or "None of these")
     var answered = RedFlags.loaded && (RedFlags.ticked().length > 0 || $('redflag_none').checked);
     show('err_redflags', !answered); if (!answered) ok = false;
+    var slidersOk = sliderSet('a_energy') && sliderSet('a_sleep_q') && sliderSet('a_stress');
+    show('err_sliders', !slidersOk); if (!slidersOk) ok = false;
   }
   if (n === 1) {
     var ageEl = $('a_age'), age = parseInt(ageEl.value) || 0;
     if (age < 18 || age > 100) { ageEl.classList.add('error'); ageEl.focus(); ok = false; } else ageEl.classList.remove('error');
     if (!checkedVal('sex')) { show('err_sex', true); ok = false; } else show('err_sex', false);
+    if (!checkedVal('smoking')) { show('err_smoking', true); ok = false; } else show('err_smoking', false);
+  }
+  if (n === 3) {
+    var life = checkedVal('diet') && checkedVal('exercise') && checkedVal('sleep_hrs') && checkedVal('alcohol');
+    show('err_lifestyle', !life); if (!life) ok = false;
   }
   if (n === 2) {
     if (checkedVal('sex') === 'Female' && !checkedVal('pregnant')) { show('err_preg', true); ok = false; } else show('err_preg', false);
@@ -1168,6 +1199,7 @@ function validatePhase(n) {
   if (n === 4) {
     if (!checkedVal('country')) { show('err_country', true); ok = false; } else show('err_country', false);
     if (!checkedVal('sun_exposure')) { show('err_sun', true); ok = false; } else show('err_sun', false);
+    if (!checkedVal('work_env')) { show('err_work', true); ok = false; } else show('err_work', false);
   }
   if (n === 5) {
     var hm = checkedVal('has_meds');
@@ -1180,10 +1212,13 @@ function validatePhase(n) {
   return ok;
 }
 
+function sliderSet(id) { return $(id).dataset.set === '1'; }
 function updateSliderLabels() {
-  setText('lbl_energy_a', $('a_energy').value + ' / 10');
-  setText('lbl_sleep_a', $('a_sleep_q').value + ' / 10');
-  setText('lbl_stress_a', $('a_stress').value + ' / 10');
+  // v32.5: sliders start unanswered ("Not set"); the person must move each one.
+  setText('lbl_energy_a', sliderSet('a_energy') ? $('a_energy').value + ' / 10' : 'Not set');
+  setText('lbl_sleep_a', sliderSet('a_sleep_q') ? $('a_sleep_q').value + ' / 10' : 'Not set');
+  setText('lbl_stress_a', sliderSet('a_stress') ? $('a_stress').value + ' / 10' : 'Not set');
+  if (sliderSet('a_energy') && sliderSet('a_sleep_q') && sliderSet('a_stress')) show('err_sliders', false);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1198,26 +1233,30 @@ function runAssessment() {
   var condMap = [
     ['sym_diabetes', 'diabetes_t2'], ['sym_bp', 'hypertension'], ['sym_chol', 'high_cholesterol'], ['sym_obesity', 'obesity'],
     ['sym_brain', 'brain_fog'], ['sym_anxiety', 'anxiety_stress'], ['sym_joints', 'joint_pain'], ['sym_gut', 'ibs_digestive'],
-    ['sym_hormone', 'hormonal_libido'], ['sym_menopause', 'menopause'], ['sym_thyroid', 'thyroid'], ['sym_copd', 'copd_asthma']
+    ['sym_hormone', 'hormonal_libido'], ['sym_menopause', 'menopause'], ['sym_thyroid', 'thyroid'], ['sym_copd', 'copd_asthma'],
+    ['rc_kidney', 'kidney_disease'], ['rc_liver', 'liver_disease'], ['rc_heart', 'heart_disease'], ['rc_cancer', 'active_cancer'],
+    ['rc_epilepsy', 'epilepsy'], ['rc_bleeding', 'bleeding_disorder_or_blood_thinners'], ['rc_breastfeeding', 'breastfeeding'],
+    ['rc_conceive', 'trying_to_conceive'], ['rc_transplant', 'transplant_or_immunosuppressants'], ['rc_psych', 'psychiatric_medication'],
+    ['rc_surgery', 'surgery_within_2_weeks']
   ];
   var female = checkedVal('sex') === 'Female';
   var conds = [];
-  condMap.forEach(function (pair) { var el = $(pair[0]); if (el && el.checked && (pair[1] !== 'menopause' || female)) conds.push(pair[1]); });
-  var code = function (map, v, dflt) { return map[v || dflt]; };
+  condMap.forEach(function (pair) { var el = $(pair[0]); if (el && el.checked && ((pair[1] !== 'menopause' && pair[1] !== 'breastfeeding') || female)) conds.push(pair[1]); });
+  var code = function (map, v) { return map[v]; };
   var num = function (id) { var v = parseFloat($(id).value); return isNaN(v) ? null : v; };
   var hasMeds = checkedVal('has_meds') === 'Yes';
   var answers = {
     age: parseInt($('a_age').value, 10),
     sex: female ? 'female' : 'male',
     height_cm: num('a_height'), weight_kg: num('a_weight'),
-    smoking: code({ 'Never': 'never', 'Former': 'former', 'Current': 'current' }, checkedVal('smoking'), 'Never'),
-    sleep_hours: code({ 'Under 5h': 'under_5', '5–6h': '5_6', '7–8h': '7_8', '8h+': '8_plus' }, checkedVal('sleep_hrs'), '7–8h'),
-    diet: code({ 'Balanced': 'balanced', 'High carb': 'high_carb', 'High fat / Keto': 'high_fat_keto', 'Low calorie / Restricted': 'low_calorie' }, checkedVal('diet'), 'Balanced'),
-    exercise: code({ 'None': 'none', '1–2x / week': '1_2_week', '3–5x / week': '3_5_week', 'Daily / Athletic': 'daily' }, checkedVal('exercise'), '1–2x / week'),
-    alcohol: code({ 'None': 'none', 'Occasional (1–2 / wk)': 'occasional', 'Regular (3–5 / wk)': 'regular', 'Daily': 'daily' }, checkedVal('alcohol'), 'None'),
+    smoking: code({ 'Never': 'never', 'Former': 'former', 'Current': 'current' }, checkedVal('smoking')),
+    sleep_hours: code({ 'Under 5h': 'under_5', '5–6h': '5_6', '7–8h': '7_8', '8h+': '8_plus' }, checkedVal('sleep_hrs')),
+    diet: code({ 'Balanced': 'balanced', 'High carb': 'high_carb', 'High fat / Keto': 'high_fat_keto', 'Low calorie / Restricted': 'low_calorie' }, checkedVal('diet')),
+    exercise: code({ 'None': 'none', '1–2x / week': '1_2_week', '3–5x / week': '3_5_week', 'Daily / Athletic': 'daily' }, checkedVal('exercise')),
+    alcohol: code({ 'None': 'none', 'Occasional (1–2 / wk)': 'occasional', 'Regular (3–5 / wk)': 'regular', 'Daily': 'daily' }, checkedVal('alcohol')),
     country_code: checkedVal('country'),
     sun_exposure: String(checkedVal('sun_exposure')).toLowerCase(),
-    work_environment: String(checkedVal('work_env') || 'Office').toLowerCase(),
+    work_environment: String(checkedVal('work_env')).toLowerCase(),
     conditions: conds,
     takes_prescription_medication: hasMeds,
     medications_text: hasMeds ? $('a_medications').value.trim() : null,
@@ -1417,7 +1456,7 @@ function renderGapCard(twin) {
   $('testRecList').innerHTML = (recs.length > 0 ? recs : gaps).map(function (r) {
     var pc = String(r.priority || 'P3').toLowerCase().replace(/[^a-z0-9]/g, '');
     if (r.panel_name) {
-      return '<div class="test-rec-card"><div class="test-rec-top"><span class="test-rec-name">' + esc(r.panel_name) + '</span><span class="priority-pill ' + pc + '">' + esc(r.priority) + '</span></div>' + (r.biomarkers ? '<div class="test-rec-biomarkers">🧪 ' + esc(r.biomarkers) + '</div>' : '') + '<div class="test-rec-reason">' + esc(r.reason) + '</div><div class="test-rec-meta">' + (r.estimated_cost ? '<span class="test-meta-tag">💰 approx. AED ' + esc(r.estimated_cost) + '</span>' : '') + '<span class="test-meta-tag">📍 ' + esc(r.domain) + '</span></div>' + (r.how_to_get_tested ? '<div class="test-rec-how">📋 <strong>How to get tested:</strong> ' + esc(r.how_to_get_tested) + '</div>' : '') + '</div>';
+      return '<div class="test-rec-card"><div class="test-rec-top"><span class="test-rec-name">' + esc(r.panel_name) + '</span><span class="priority-pill ' + pc + '">' + esc(r.priority) + '</span></div>' + (r.biomarkers ? '<div class="test-rec-biomarkers">🧪 ' + esc(r.biomarkers) + '</div>' : '') + '<div class="test-rec-reason">' + esc(r.reason) + '</div><div class="test-rec-meta">' + '<span class="test-meta-tag">📍 ' + esc(r.domain) + '</span></div>' + (r.how_to_get_tested ? '<div class="test-rec-how">📋 <strong>How to get tested:</strong> ' + esc(r.how_to_get_tested) + '</div>' : '') + '</div>';
     }
     var dl = String(r.domain || ''); dl = dl.charAt(0).toUpperCase() + dl.slice(1);
     return '<div class="test-rec-card"><div class="test-rec-top"><span class="test-rec-name">' + esc(dl) + ' Panel</span><span class="priority-pill ' + pc + '">' + esc(r.priority) + '</span></div><div class="test-rec-reason">' + esc(r.reason) + '</div></div>';
